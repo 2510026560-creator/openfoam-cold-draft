@@ -65,6 +65,8 @@ python3 scripts/plot_heat.py images heat "奥の壁の暖房=rad_single:wall" "�
 | 暖房 | 窓と反対側の奥の壁の床上0〜0.6m（`case_heat` は床またはエアコン） |
 | 快適性 | ISO 7730 の PMV（着衣1.0clo、代謝1.2met、相対湿度40%）と DR（乱れの強さ40%） |
 
+窓の熱貫流率は、板硝子協会の資料にある値（単板ガラス FL3：6.0、一般的な複層ガラス FL3+A12+FL3：2.9 W/m²K）を使いました。どちらもガラス部分の値で、枠は含みません。室内側の表面熱伝達抵抗 0.11 m²K/W は、建築研究所の「壁の熱貫流率の算出方法について」にある値です。外壁の 0.5 W/m²K は、断熱した外壁を想定した仮の値です。
+
 カーテンは `createBaffles` で厚さのない板にし、`thermalBaffle1D` で板を通る熱を1次元で計算しています（厚さ2mm、熱伝導率0.06 W/mK、空気は通さない）。ハニカムは熱抵抗0.2 m²K/W と仮定し、窓の両側の隙間（0.5〜1cm）を、2次元で描けるよう上下7.5mmの隙間に置き換えています。
 
 エアコンは吹出し口を作らず、奥の壁の天井近くの小さな領域に、熱と下向き50°の力を `fvOptions` で与える近似です。
@@ -91,6 +93,8 @@ python3 scripts/plot_heat.py images heat "奥の壁の暖房=rad_single:wall" "�
 
 ## 参考
 
+- 板硝子協会「各種板ガラスの熱貫流率・熱貫流抵抗」（表A）：https://glass-wonderland.jp/cms/wp-content/uploads/2019/05/g06-010.pdf
+- 建築研究所「壁の熱貫流率の算出方法について」：https://www.kenken.go.jp/becc/documents/building/calc_WallHeatTransmission_v2.pdf
 - OpenFOAM（OpenCFD）：https://www.openfoam.com/
 - ISO 7730:2005 Ergonomics of the thermal environment
 - P. Heiselberg (1994) Draught risk from cold vertical surfaces, Building and Environment 29(3)
