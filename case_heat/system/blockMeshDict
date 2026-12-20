@@ -1,0 +1,47 @@
+FoamFile { version 2.0; format ascii; class dictionary; object blockMeshDict; }
+// 2D断面の部屋：奥行き6m（x）、天井高2.7m（y）、厚み0.1m（z, 1セル）
+// 窓は x=0 の壁の床上0.6m〜2.4m（高さ1.8m）
+scale 1;
+vertices
+(
+    (0 0   0)   (6 0   0)   (6 0.6 0)   (0 0.6 0)
+    (0 2.4 0)   (6 2.4 0)   (6 2.7 0)   (0 2.7 0)
+    (0 0   0.1) (6 0   0.1) (6 0.6 0.1) (0 0.6 0.1)
+    (0 2.4 0.1) (6 2.4 0.1) (6 2.7 0.1) (0 2.7 0.1)
+);
+// x方向：両側の壁に向かって細かく（最小約1.6mm）、中央は約6cm
+// y方向：床付近と天井付近を細かく
+blocks
+(
+    hex (0 1 2 3 8 9 10 11) (200 41 1)
+    simpleGrading
+    (
+        ((0.1 0.3 20) (0.8 0.4 1) (0.1 0.3 0.05))
+        ((0.4167 0.6585 15) (0.5833 0.3415 1))
+        1
+    )
+    hex (3 2 5 4 11 10 13 12) (200 60 1)
+    simpleGrading
+    (
+        ((0.1 0.3 20) (0.8 0.4 1) (0.1 0.3 0.05))
+        1
+        1
+    )
+    hex (4 5 6 7 12 13 14 15) (200 20 1)
+    simpleGrading
+    (
+        ((0.1 0.3 20) (0.8 0.4 1) (0.1 0.3 0.05))
+        0.0667
+        1
+    )
+);
+boundary
+(
+    window      { type wall; faces ((3 11 12 4)); }
+    exteriorWall { type wall; faces ((0 8 11 3) (4 12 15 7)); }
+    heater      { type wall; faces ((1 2 10 9)); }        // 奥の壁の床上0〜0.6m：暖房機の面
+    interiorWall { type wall; faces ((2 5 13 10) (5 6 14 13)); }
+    ceiling     { type wall; faces ((7 15 14 6)); }
+    floor       { type wall; faces ((0 1 9 8)); }
+    frontAndBack { type empty; faces ((0 3 2 1) (3 4 5 2) (4 7 6 5) (8 9 10 11) (11 10 13 12) (12 13 14 15)); }
+);

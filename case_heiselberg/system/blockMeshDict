@@ -1,0 +1,29 @@
+FoamFile { version 2.0; format ascii; class dictionary; object blockMeshDict; }
+// Heiselberg (1994) の実験室を2次元の断面で再現：奥行き7m（x）、天井高3m（y）
+// 実験では、幅6m×高さ3mの端の壁全面（18m²）が冷却パネル → x=0 の壁を全面、冷たい面にする
+scale 1;
+vertices
+(
+    (0 0 0) (7 0 0) (7 3 0) (0 3 0)
+    (0 0 0.1) (7 0 0.1) (7 3 0.1) (0 3 0.1)
+);
+// x方向：両側の壁に向かって細かく（最小約1.6mm）
+// y方向：床と天井に向かって細かく（最小約1.5mm）
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (220 130 1)
+    simpleGrading
+    (
+        ((0.1 0.3 20) (0.8 0.4 1) (0.1 0.3 0.05))
+        ((0.2 0.35 15) (0.6 0.3 1) (0.2 0.35 0.0667))
+        1
+    )
+);
+boundary
+(
+    coldWall  { type wall; faces ((0 4 7 3)); }   // 冷たい面（全面）
+    warmWall  { type wall; faces ((1 2 6 5)); }   // 反対側の壁：暖める面
+    ceiling   { type wall; faces ((3 7 6 2)); }
+    floor     { type wall; faces ((0 1 5 4)); }
+    frontAndBack { type empty; faces ((0 3 2 1) (4 5 6 7)); }
+);

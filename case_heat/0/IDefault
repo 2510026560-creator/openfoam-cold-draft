@@ -1,0 +1,8 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object IDefault; }
+dimensions      [1 0 -3 0 0 0 0];
+internalField   uniform 133.6;   // 20℃の黒体の放射強度 σT⁴/π から始める
+boundaryField
+{
+    "(window|exteriorWall|heater|interiorWall|ceiling|floor)" { type greyDiffusiveRadiation; value uniform 133.6; }
+    frontAndBack { type empty; }
+}

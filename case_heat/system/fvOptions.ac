@@ -1,0 +1,21 @@
+FoamFile { version 2.0; format ascii; class dictionary; object fvOptions; }
+// 壁掛けエアコンを「吹出し口の小さな領域に、熱と下向き斜めの力を与える」形で近似する
+// 2次元で奥行き0.1mのため、1mあたりの値の1/10を与える
+//   熱：run_heat.sh の3つ目の引数（W/m）の1/10
+//   力：吹出し約2.5m/s、風量約0.046m³/s/m（幅1mあたり）の運動量 → 約0.14N/m、下向き50°
+acHeat
+{
+    type            scalarSemiImplicitSource;
+    selectionMode   cellSet;
+    cellSet         acZone;
+    volumeMode      absolute;
+    sources { h { explicit table ((0 0) (60 AC_QD)); implicit 0; } }
+}
+acJet
+{
+    type            vectorSemiImplicitSource;
+    selectionMode   cellSet;
+    cellSet         acZone;
+    volumeMode      absolute;
+    sources { U { explicit table ((0 (0 0 0)) (30 (AC_FX AC_FY 0))); implicit 0; } }
+}

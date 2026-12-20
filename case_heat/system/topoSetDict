@@ -1,0 +1,6 @@
+FoamFile { version 2.0; format ascii; class dictionary; object topoSetDict; }
+// 壁掛けエアコンの吹出し部分（奥の壁の天井近く、床上2.25〜2.35m、壁から5〜25cm）
+actions
+(
+    { name acZone; type cellSet; action new; source boxToCell; box (5.75 2.25 -1) (5.95 2.35 1); }
+);

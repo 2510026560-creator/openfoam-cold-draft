@@ -1,0 +1,15 @@
+FoamFile { version 2.0; format ascii; class dictionary; object radiationProperties; }
+// 面と面の間の放射（空気は放射を吸収しないとみなす）。fvDOM：2次元では 4×nPhi 方向
+radiation       on;
+radiationModel  fvDOM;
+fvDOMCoeffs
+{
+    nPhi        4;
+    nTheta      0;
+    tolerance   1e-3;
+    maxIter     10;
+}
+solverFreq      10;
+absorptionEmissionModel none;
+scatterModel    none;
+sootModel       none;

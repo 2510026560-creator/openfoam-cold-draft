@@ -1,0 +1,13 @@
+# 計算の作業フォルダ（run*.sh の1つ目の引数）は入れない
+/*/processor*
+/*/postProcessing
+/*/log.*
+/run_*/
+/heat_*/
+/curtain_*/
+/honeycomb*/
+/rad_*/
+/heis_*/
+__pycache__/
+*.pyc
+.DS_Store

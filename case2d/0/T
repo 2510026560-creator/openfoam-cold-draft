@@ -1,0 +1,13 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object T; }
+dimensions      [0 0 0 1 0 0 0];
+internalField   uniform 292.15;   // 初期値19℃（平衡に近い値から始めて計算時間を短くする）
+boundaryField
+{
+    window       { type fixedValue; value uniform WINDOW_T; }  // 窓ガラスの室内側表面温度
+    exteriorWall { type zeroGradient; }                       // 窓まわりの外壁（断熱とみなす）
+    heater       { type fixedValue; value uniform HEATER_T; }  // 暖房機の面（部屋が20℃前後になる温度にする）
+    interiorWall { type fixedValue; value uniform 295.15; }   // 奥の壁 22℃
+    ceiling      { type fixedValue; value uniform 295.15; }   // 天井 22℃
+    floor        { type zeroGradient; }                       // 床（断熱）
+    frontAndBack { type empty; }
+}

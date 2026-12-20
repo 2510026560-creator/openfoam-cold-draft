@@ -1,0 +1,11 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object T; }
+dimensions      [0 0 0 1 0 0 0];
+internalField   uniform 295.15;   // 初期値22℃
+boundaryField
+{
+    coldWall     { type fixedValue; value uniform COLD_T; }   // 冷たい面の表面温度
+    warmWall     { type fixedValue; value uniform WARM_T; }   // 反対側の壁（部屋を22℃前後に保つための暖房）
+    ceiling      { type zeroGradient; }                       // 天井（断熱）
+    floor        { type zeroGradient; }                       // 床（断熱）
+    frontAndBack { type empty; }
+}

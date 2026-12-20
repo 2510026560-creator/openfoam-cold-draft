@@ -1,0 +1,23 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object T; }
+dimensions      [0 0 0 1 0 0 0];
+internalField   uniform 293.15;   // 初期値20℃
+// 外気温 0℃。熱貫流率 U から、室内側の表面熱伝達抵抗 0.11 m²K/W（室内側の対流と放射はCFDで解く）を引いた残りを
+// 外側の「等価な熱伝達率 h」として与える： h = 1/(1/U - 0.11)
+//   単板ガラス U=6.0  → h=17.6 W/m²K     複層ガラス U=2.9 → h=4.26 W/m²K     外壁 U=0.5 → h=0.529 W/m²K
+// 計算の動き出しで発散しないよう、外気温と暖房は最初の60秒で目標の値までゆっくり変える
+boundaryField
+{
+    window       { type externalWallHeatFluxTemperature; mode coefficient; Ta table ((0 293.15) (60 273.15)); h constant WINDOW_H;
+                   kappaMethod fluidThermo; qr qr; relaxation 0.5; value uniform 285.15; }
+    exteriorWall { type externalWallHeatFluxTemperature; mode coefficient; Ta table ((0 293.15) (60 273.15)); h constant 0.529;
+                   kappaMethod fluidThermo; qr qr; relaxation 0.5; value uniform 292.15; }
+    // 暖房面：熱流束を与える（部屋の中央の床上1.1mが約20℃になるように決める）
+    heater       { type externalWallHeatFluxTemperature; mode flux; q table ((0 0) (60 HEATER_Q));
+                   kappaMethod fluidThermo; qr qr; relaxation 0.5; value uniform 303.15; }
+    // 隣も暖房された部屋とみなし、熱の出入りなし（対流＋放射の合計が0）
+    interiorWall { type externalWallHeatFluxTemperature; mode flux; q constant 0; kappaMethod fluidThermo; qr qr; relaxation 0.5; value uniform 293.15; }
+    ceiling      { type externalWallHeatFluxTemperature; mode flux; q constant 0; kappaMethod fluidThermo; qr qr; relaxation 0.5; value uniform 293.15; }
+    // 床暖房のときは床に熱流束を与える（エアコン・奥の壁の暖房のときは0）
+    floor        { type externalWallHeatFluxTemperature; mode flux; q table ((0 0) (60 FLOOR_Q)); kappaMethod fluidThermo; qr qr; relaxation 0.5; value uniform 293.15; }
+    frontAndBack { type empty; }
+}

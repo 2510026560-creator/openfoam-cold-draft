@@ -1,0 +1,4 @@
+FoamFile { version 2.0; format ascii; class dictionary; object boundaryRadiationProperties; }
+"(exteriorWall|heater|interiorWall|ceiling|floor)" { type lookup; emissivity 0.9; absorptivity 0.9; transmissivity 0; }
+window { type lookup; emissivity 0.84; absorptivity 0.84; transmissivity 0; }   // フロートガラス
+"curtain_.*" { type lookup; emissivity 0.9; absorptivity 0.9; transmissivity 0; }   // 布（光も放射も通さないとみなす）

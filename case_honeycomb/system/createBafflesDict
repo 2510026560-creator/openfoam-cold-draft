@@ -1,0 +1,113 @@
+FoamFile { version 2.0; format ascii; class dictionary; object createBafflesDict; }
+// ハニカムブラインドを「厚さのない板（両面が壁）」にして、板を通る熱は1次元の熱伝導で計算する
+// 仮定：六角形の中の空気層を含めて熱抵抗 0.2 m²K/W（厚さ20mm、熱伝導率0.1 W/mK）、空気は通さない
+// 窓枠（上枠・下枠）は熱抵抗10 m²K/W の板（ほぼ断熱）
+internalFacesOnly true;
+baffles
+{
+    honeycomb
+    {
+        type        faceZone;
+        zoneName    honeycomb;
+        patches
+        {
+            master
+            {
+                name            honeycomb_window;   // 窓側の面
+                type            mappedWall;
+                sampleMode      nearestPatchFace;
+                samplePatch     honeycomb_room;
+                patchFields
+                {
+                    T
+                    {
+                        type        compressible::thermalBaffle1D<hConstSolidThermoPhysics>;
+                        sampleMode  nearestPatchFace;
+                        samplePatch honeycomb_room;
+                        thickness   uniform 0.02;
+                        qs          uniform 0;
+                        qr          qr;
+                        specie          { molWeight 20; }
+                        transport       { kappa 0.1; }
+                        thermodynamics  { Hf 0; Cp 1300; }
+                        equationOfState { rho 300; }
+                        value       uniform 293.15;
+                    }
+                    U       { type noSlip; }
+                    p       { type calculated; value uniform 1e5; }
+                    p_rgh   { type fixedFluxPressure; value uniform 1e5; }
+                    k       { type kqRWallFunction; value uniform 1e-4; }
+                    omega   { type omegaWallFunction; value uniform 0.1; }
+                    nut     { type nutLowReWallFunction; value uniform 0; }
+                    alphat  { type compressible::alphatWallFunction; Prt 0.85; value uniform 0; }
+                    IDefault { type greyDiffusiveRadiation; value uniform 133.6; }
+                }
+            }
+            slave
+            {
+                name            honeycomb_room;     // 部屋側の面
+                type            mappedWall;
+                sampleMode      nearestPatchFace;
+                samplePatch     honeycomb_window;
+                patchFields
+                {
+                    ${...master.patchFields}
+                    T { samplePatch honeycomb_window; }
+                }
+            }
+        }
+    }
+
+    frame
+    {
+        type        faceZone;
+        zoneName    frame;
+        patches
+        {
+            master
+            {
+                name            frame_a;   
+                type            mappedWall;
+                sampleMode      nearestPatchFace;
+                samplePatch     frame_b;
+                patchFields
+                {
+                    T
+                    {
+                        type        compressible::thermalBaffle1D<hConstSolidThermoPhysics>;
+                        sampleMode  nearestPatchFace;
+                        samplePatch frame_b;
+                        thickness   uniform 0.01;
+                        qs          uniform 0;
+                        qr          qr;
+                        specie          { molWeight 20; }
+                        transport       { kappa 0.001; }
+                        thermodynamics  { Hf 0; Cp 1300; }
+                        equationOfState { rho 300; }
+                        value       uniform 293.15;
+                    }
+                    U       { type noSlip; }
+                    p       { type calculated; value uniform 1e5; }
+                    p_rgh   { type fixedFluxPressure; value uniform 1e5; }
+                    k       { type kqRWallFunction; value uniform 1e-4; }
+                    omega   { type omegaWallFunction; value uniform 0.1; }
+                    nut     { type nutLowReWallFunction; value uniform 0; }
+                    alphat  { type compressible::alphatWallFunction; Prt 0.85; value uniform 0; }
+                    IDefault { type greyDiffusiveRadiation; value uniform 133.6; }
+                }
+            }
+            slave
+            {
+                name            frame_b;     
+                type            mappedWall;
+                sampleMode      nearestPatchFace;
+                samplePatch     frame_a;
+                patchFields
+                {
+                    ${...master.patchFields}
+                    T { samplePatch frame_a; }
+                }
+            }
+        }
+    }
+}
