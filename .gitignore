@@ -11,3 +11,7 @@
 __pycache__/
 *.pyc
 .DS_Store
+# 会議室の換気の作業フォルダ
+/meeting-room/*_*/
+/meeting-room/out/
+/meeting-room/page/

@@ -24,6 +24,7 @@
 | `case_curtain` | カーテン3通り（窓と同じ丈、床まで、床まで＋上をふさぐ） | `run_shade_once.sh` | `scripts/plot_rad.py` |
 | `case_honeycomb` | ハニカムブラインド（窓枠の内側、上下に隙間） | `run_shade_once.sh` | `scripts/plot_rad.py` |
 | `case_heat` | 床暖房とエアコンを同じ熱量で比べる | `run_heat.sh` | `scripts/plot_heat.py` |
+| `meeting-room/` | 会議室の換気（給気口・排気口の位置と空気齢・CO2）。別の部屋なので、フォルダの中に一式をまとめています | `meeting-room/run_case.sh` → `run_transient.sh` | `meeting-room/scripts/analyze.py` |
 
 時間ごとの推移の動画は `scripts/make_animation.py`、単板と複層を並べた動画は `scripts/make_compare_animation.py` で作っています。
 
